@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold per Hour 0.13.1 · addon for WoW Forever</title>
+<meta name="description" content="Gold per Hour (GPH): a small addon that shows gold and XP per hour while you farm, with battleground and reputation modes and a memory of your herbs and veins. Free download.">
+<meta property="og:title" content="Gold per Hour 0.13.1 · WoW Forever addon">
+<meta property="og:description" content="How much gold and XP you make per hour, whatever you farm. One small panel, nothing to download.">
+<meta property="og:image" content="https://ragequitit.github.io/ah/assets/icons/hx-gph.webp">
+<link rel="icon" href="https://ragequitit.github.io/ah/assets/icons/hx-gph.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root { color-scheme: dark; --bg:#130F0D; --panel:#151210; --inset:#100E0D; --alt:#191613; --line:#3A2E23; --bronze:#795934;
+  --fg:#EEE6D9; --grey:#B9AEA1; --gold:#F2CA74; --edge:#F6C448; --green:#7fd49a; --red:#ff5a4a; --btn-a:#631C13; --btn-b:#35110F;
+  --display:"Cinzel",Georgia,serif; --body:"Instrument Sans","Segoe UI",system-ui,sans-serif; }
+* { box-sizing:border-box; }
+html,body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 var(--body); }
+body { background:radial-gradient(1200px 600px at 50% -200px, #2a1c10 0%, var(--bg) 70%); }
+a { color:var(--gold); }
+.wrap { max-width:1000px; margin:0 auto; padding:28px 20px 60px; }
+.top { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+.top img { width:72px; height:72px; border-radius:10px; border:1px solid var(--bronze); background:var(--inset); }
+h1 { font:600 38px/1.1 var(--display); color:var(--gold); margin:0; letter-spacing:.5px; }
+.sub { color:var(--grey); margin:4px 0 0; }
+.ver { display:inline-block; margin-left:10px; padding:2px 10px; border:1px solid var(--bronze); border-radius:4px; color:var(--fg); font:600 14px var(--body); vertical-align:middle; }
+.back { margin-left:auto; color:var(--grey); text-decoration:none; font-size:14px; }
+.back:hover { color:var(--gold); }
+.hero { display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center; margin:34px 0 10px; padding:26px; background:var(--panel); border:1px solid var(--bronze); box-shadow:inset 0 0 0 1px var(--line), 0 20px 60px rgba(0,0,0,.5); }
+.hero h2 { font:600 24px/1.25 var(--display); color:var(--fg); margin:0 0 10px; }
+.hero p { color:var(--grey); margin:0 0 20px; }
+.dl { display:inline-flex; align-items:center; gap:10px; padding:14px 26px; background:linear-gradient(var(--btn-a), var(--btn-b)); border:1px solid #8a4a2a; box-shadow:inset 0 1px 0 rgba(255,255,255,.12); color:#fff; text-decoration:none; font:600 17px var(--body); }
+.dl:hover { filter:brightness(1.15); }
+.dl small { font-weight:400; color:#e8c9a8; }
+.note { color:var(--grey); font-size:13px; margin-top:12px; }
+.shot { width:100%; height:auto; border:1px solid var(--line); display:block; }
+/* ritad panel tills en skärmbild finns: samma proportioner och färger som spelets tooltip-ram */
+.mock { background:rgba(10,10,10,.92); border:2px solid #a08a4a; border-radius:3px; padding:10px 12px; width:100%; max-width:360px; margin:0 auto; font-size:15px; box-shadow:0 10px 40px rgba(0,0,0,.6); }
+.mrow { display:flex; justify-content:space-between; gap:10px; padding:3px 0; }
+.ml { color:#fff; } .mr b { font-weight:600; } .mr .g { color:#fff; } .mr .x { color:#c58cff; } .dim { color:#999; }
+.c { font-style:normal; font-size:12px; padding:0 2px; } .c.g { color:#f2ca74; } .c.s { color:#c9ccd3; }
+.mbtn { display:flex; gap:6px; margin-top:8px; } .mbtn span { flex:1; text-align:center; padding:3px 0; border:1px solid #6b5a30; background:#1c1a14; color:#f2ca74; font-size:13px; border-radius:3px; }
+h3 { font:600 22px/1.2 var(--display); color:var(--gold); margin:44px 0 16px; }
+.feat { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; }
+.feat div { background:var(--panel); border:1px solid var(--line); padding:14px 16px; }
+.feat b { display:block; color:var(--fg); font-size:16px; margin-bottom:4px; }
+.feat span { color:var(--grey); font-size:14px; }
+.steps { counter-reset:s; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; padding:0; margin:0; list-style:none; }
+.steps li { background:var(--panel); border:1px solid var(--line); padding:14px 16px 14px 54px; position:relative; color:var(--grey); font-size:14px; }
+.steps li::before { counter-increment:s; content:counter(s); position:absolute; left:14px; top:12px; width:28px; height:28px; border:1px solid var(--bronze); border-radius:50%; display:grid; place-items:center; color:var(--gold); font:600 15px var(--display); }
+.steps b { color:var(--fg); display:block; margin-bottom:2px; font-size:15px; }
+code { background:var(--inset); border:1px solid var(--line); padding:0 5px; border-radius:3px; color:var(--fg); font-size:13px; }
+.log { border:1px solid var(--line); background:var(--panel); }
+.log div { display:grid; grid-template-columns:84px 104px 1fr; gap:14px; padding:12px 16px; border-top:1px solid var(--line); font-size:14px; color:var(--grey); }
+.log div:first-child { border-top:0; }
+.log div:nth-child(even) { background:var(--alt); }
+.log .v { color:var(--fg); font-weight:600; } .log .d { color:var(--grey); }
+.log .tag { display:inline-block; font-size:11px; padding:1px 6px; border-radius:3px; margin-right:6px; vertical-align:1px; border:1px solid; }
+.tag.fix { color:var(--green); border-color:rgba(127,212,154,.4); } .tag.new { color:var(--edge); border-color:rgba(246,196,72,.4); }
+.log b { color:var(--fg); font-weight:600; }
+.more { margin-top:10px; background:none; border:1px solid var(--bronze); color:var(--gold); padding:8px 16px; font:500 14px var(--body); cursor:pointer; }
+.foot { margin-top:50px; color:var(--grey); font-size:13px; border-top:1px solid var(--line); padding-top:16px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+@media (max-width:760px) { .hero { grid-template-columns:1fr; } h1 { font-size:30px; } .log div { grid-template-columns:auto 1fr; gap:4px 14px; } .log div > span:last-child { grid-column:1 / -1; } .back { margin-left:0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="https://ragequitit.github.io/ah/assets/icons/hx-gph.webp" alt="" width="72" height="72">
+    <div>
+      <h1>Gold per Hour <span class="ver">0.13.1</span></h1>
+      <p class="sub">An addon for WoW Forever by Whippit. Free, no account, nothing downloaded in the game.</p>
+    </div>
+    <a class="back" href="https://ragequitit.github.io/ah/">← Azeroth Atlas</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h2>How much gold and XP you make per hour, whatever you farm.</h2>
+      <p>One small panel with two rows. Prices come from your own auction house scan, so the number is what the loot is worth on your realm, not a guess.</p>
+      <a class="dl" href="GoldPerHour.zip" download>Download 0.13.1 <small>· zip</small></a>
+      <div class="note">Updated 2026-12-18. Unzip into <code>Interface\AddOns</code>, restart the game. Everything you have saved is kept when you update.</div>
+    </div>
+    <div class="mock" aria-label="The panel: two rows, gold per hour and XP per hour">
+  <div class="mrow"><span class="ml">Gold/h</span><span class="mr"><b class="g">41</b><i class="c g">g</i> <b>12</b><i class="c s">s</i> <span class="dim">· 1 h 32 m</span></span></div>
+  <div class="mrow"><span class="ml">XP/h</span><span class="mr"><b class="x">12 400</b> <span class="dim">· ding in 2 h 10 m</span></span></div>
+  <div class="mbtn"><span>Pause</span><span>Stop</span></div>
+</div>
+  </section>
+
+  <h3>What it does</h3>
+  <div class="feat">
+    <div><b>Gold per hour</b><span>One small panel: gold per hour, earned so far and the time. Hover for a quick look, click for the details window.</span></div>
+    <div><b>XP per hour</b><span>Second row: XP per hour and the time to your next level. Quest XP counts too. Hide it with one setting.</span></div>
+    <div><b>Your own prices</b><span>Loot counts at the cheapest auction house price after the cut, read when you open the auction house. Start prices are included, nothing is downloaded.</span></div>
+    <div><b>Sessions and records</b><span>Every session is saved with its zone, coin and the ten most valuable things you got. Rename, continue or delete it. Your record is kept.</span></div>
+    <div><b>Battleground mode</b><span>Honor per hour, rank and the wins left to the next rank. A PvP gear list from the vendors you visit, with "What to get" and a stat comparison with what you wear.</span></div>
+    <div><b>Reputation mode</b><span>Reputation per hour, your standing and the next one in N hours. The reputation vendors you open are listed with what they need.</span></div>
+    <div><b>Herbs and veins</b><span>Every spot you gather gets a ring on the minimap and the world map, strong for five minutes and then faint, so you find your route again.</span></div>
+    <div><b>Counts the right way</b><span>Vendor, mail, trade and bank money is never counted. Pause, AFK and resting in town stop the clock. A clam or a box is replaced by what comes out of it.</span></div>
+  </div>
+
+  <h3>Install</h3>
+  <ol class="steps">
+    <li><b>Download the zip</b>With the button above. You get a folder named GoldPerHour.</li>
+    <li><b>Put the folder in AddOns</b>In <code>World of Warcraft\_forever_\Interface\AddOns\</code>, next to your other addons. Updating: replace the old folder.</li>
+    <li><b>Restart the game</b>Press Start on the panel and farm. <code>/gph</code> shows or hides it, right-click for the settings.</li>
+  </ol>
+
+  <h3>Changes</h3>
+  <div class="log" id="log">
+    <div><span class="v">0.13.1</span><span class="d">2026-12-18</span><span><span class="tag fix">Fix</span>the rings on the minimap no longer take the mouse: hovering a spot shows what the game has there now (the node you track), not what you gathered there last time. On the world map a hover still shows the name you gathered.</span></div>
+    <div><span class="v">0.13.0</span><span class="d">2026-12-15</span><span><span class="tag fix">Fix</span>"What to get" in the PvP gear list (or click your honor and marks): what you can buy now, what is closest with what is still missing, and which marks to collect. Gear from a faction you have never met no longer counts as gear you can buy.</span></div>
+    <div><span class="v">0.12.0</span><span class="d">2026-12-15</span><span><span class="tag fix">Fix</span>continue the last session after Stop; right-click a saved session to rename it. Going AFK in a battleground no longer shortens the gold session.</span></div>
+    <div><span class="v">0.11.3</span><span class="d">2026-12-15</span><span><span class="tag new">New</span>right-click a saved session to delete it; "Don't save" in the Stop question throws the running session away.</span></div>
+    <div><span class="v">0.11.2</span><span class="d">2026-12-15</span><span><span class="tag new">New</span>only rings on the minimap and the world map, no green and yellow dots. Every herb and vein spot is the same magenta ring: strong the first 5 minutes after you gathered it, then faint. Hover for the name. (From before 0.10.2: restart the game once, Ring.tga is new.)</span></div>
+    <div><span class="v">0.11.1</span><span class="d">2026-12-15</span><span><span class="tag fix">Fix</span>what comes out of a clam, a box or a disenchant always replaces the item's own price; the setting "Count what comes out" is gone.</span></div>
+    <div><span class="v">0.11.0</span><span class="d">2026-12-15</span><span><span class="tag fix">Fix</span>the herb and vein dots show on the world map (they were drawn under the map's explored parts), and a slider in the settings sets their size, 60 to 200 percent. The ring of a node you just gathered is magenta, so the game's yellow node icon shows inside it when the node is back.</span></div>
+    <div><span class="v">0.10.3</span><span class="d">2026-12-15</span><span><span class="tag new">New</span>the ring of a herb or vein you just gathered is thinner and a pixel smaller.</span></div>
+    <div hidden><span class="v">0.10.2</span><span class="d">2026-12-14</span><span><span class="tag fix">Fix</span>a herb or vein you just gathered shows as a hollow ring in its colour with a dark edge, bigger than the dots, instead of a small grey dot (new file Ring.tga: restart the game once).</span></div>
+    <div hidden><span class="v">0.10.1</span><span class="d">2026-12-14</span><span><span class="tag fix">Fix</span>open a clam or a box, or disenchant something, that this session counted: what was inside counts instead of the item (a Golden Pearl is worth more than the clam). Setting "Count what comes out", on as default.</span></div>
+    <div hidden><span class="v">0.10.0</span><span class="d">2026-12-13</span><span><span class="tag new">New</span>the herbs and veins you gather are remembered and drawn on the minimap and the world map (green herb, yellow vein, grey just gathered), both kinds at once whatever you track. Setting "Remember herbs and veins", /gph nodes.</span></div>
+    <div hidden><span class="v">0.9.5</span><span class="d">2026-12-12</span><span><span class="tag new">New</span>the marks a battleground's gear costs are shown in the title row even at 0; the bags are counted one by one when the game gives no count; /gph marks prints what the game says.</span></div>
+    <div hidden><span class="v">0.9.4</span><span class="d">2026-12-12</span><span><span class="tag fix">Fix</span>the hidden tooltip the scan reads is owned by the UI, not the world.</span></div>
+    <div hidden><span class="v">0.9.3</span><span class="d">2026-12-12</span><span><span class="tag new">New</span>a Back button in the item list; an item two quartermasters sell is listed once.</span></div>
+    <div hidden><span class="v">0.9.2</span><span class="d">2026-12-12</span><span><span class="tag new">New</span>Ctrl-click on a gear row opens the dressing room.</span></div>
+    <div hidden><span class="v">0.9.1</span><span class="d">2026-12-12</span><span><span class="tag new">New</span>the gear list has column titles (Item, Requires, Cost), the place in the title row, the marks you carry next to your honor, framed filter buttons; "My class" also leaves out gear with stats your class has no use for and the lower versions of the same item; Shift over a row shows the game's tooltip of what you wear beside it. The vendors are baked in: Whippit's own scans of the Horde PvP vendors and the Classic reputation vendors (Timbermaw Hold, Argent Dawn, Thorium Brotherhood, Cenarion Circle, Zandalar Tribe) from Wowhead.</span></div>
+    <div hidden><span class="v">0.9.0</span><span class="d">2026-12-12</span><span><span class="tag fix">Fix</span>the item tooltip in the gear list compares with what you wear, a plus or a minus per stat (no verdict; Equip effects are not counted, the game's own comparison tooltips are hidden there). The window has sections with a line under each heading and straight columns: Records (gold, XP, honor with their place), Sessions, Rounds. A round's honor is checked against the game's own currency count once you leave the battleground, and corrected when the chat lines said something else. English only: the language choice is gone.</span></div>
+    <div hidden><span class="v">0.8.4</span><span class="d">2026-12-12</span><span><span class="tag fix">Fix</span>the Equipped comparison tooltips of the game are placed on the far side of the item tooltip, not across the gear list.</span></div>
+    <div hidden><span class="v">0.8.3</span><span class="d">2026-12-12</span><span><span class="tag new">New</span>Darkspear Islands (Darkspear Raiders, Theramore Expeditionary Force) counts as a battleground in the gear list.</span></div>
+    <div hidden><span class="v">0.8.2</span><span class="d">2026-12-12</span><span><span class="tag new">New</span>the rank and the standing of the gear rows stand in a straight column left of the cost.</span></div>
+    <div hidden><span class="v">0.8.1</span><span class="d">2026-12-12</span><span><span class="tag new">New</span>the battleground supply officers (coin and a standing) are saved as PvP gear under their battleground, so Warsong Gulch, Arathi Basin and Alterac Valley appear in the gear list.</span></div>
+    <div hidden><span class="v">0.8.0</span><span class="d">2026-12-12</span><span><span class="tag new">New</span>reputation mode, off as default: reputation per hour on a third row, the next standing in N hours, the reputation list with the session's factions and the scanned reputation vendors.</span></div>
+    <div hidden><span class="v">0.7.0</span><span class="d">2026-12-12</span><span><span class="tag fix">Fix</span>the Gear button (battleground mode): PvP vendors are scanned when opened, the gear list by place with filters, cost, rank and wins left; right-click links an item in the chat. Quest XP counts in the session but not in the time to the next level. The version shows in the settings.</span></div>
+    <div hidden><span class="v">0.6.0</span><span class="d">2026-12-11</span><span><span class="tag new">New</span>battleground mode, off as default (settings). In a battleground the panel shows honor per hour, the round and your rank with what is left to the next one; every round is saved with won/lost, honor, rank points and honorable kills. Honor and rank points are read from the game's currencies (Honor Points, Rank Points).</span></div>
+    <div hidden><span class="v">0.5.3</span><span class="d">2026-12-10</span><span><span class="tag new">New</span>all saved sessions. Click the "Recent sessions" heading in the details window to see every session (the last 50) with dates, 12 at a time with the mouse wheel; click again for the short list.</span></div>
+    <div hidden><span class="v">0.5.2</span><span class="d">2026-12-10</span><span><span class="tag new">New</span>an error log. Every error is saved in the addon's file (<code>WTF\Account\&lt;account&gt;\SavedVariables\GoldPerHour.lua</code>, <code>errors</code>) with the call stack, including errors from the game and other addons, so the exact text can be sent to us. <code>/gph error</code> shows the newest, <code>/gph error clear</code> empties the log.</span></div>
+    <div hidden><span class="v">0.5.1</span><span class="d">2026-12-10</span><span><span class="tag fix">Fix</span>no Lua errors in battlegrounds. The game hides some values there; the addon now treats them as unknown. Should anything still go wrong, the addon keeps running.</span></div>
+    <div hidden><span class="v">0.5.0</span><span class="d">2026-12-10</span><span><span class="tag new">New</span>left-click opens the details window and it stays open. Hover the record or a recent session for its 10 most valuable things. The list is saved with every session from now on.</span></div>
+  </div>
+  <button class="more" id="more">Show all 28 versions</button>
+
+  <footer class="foot">
+    <span>Gold per Hour is free. Prices are read from the auction house in the game; nothing leaves your computer.</span>
+    <a href="https://ragequitit.github.io/ah/">Azeroth Atlas</a>
+  </footer>
+</div>
+<script>
+var m = document.getElementById("more");
+if (m) m.onclick = function () { document.querySelectorAll("#log [hidden]").forEach(function (d) { d.hidden = false; }); m.remove(); };
+</script>
+</body>
+</html>
